@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# 把通用 agent 工作規範複製進目標專案（預設目前目錄），已存在的檔案不覆蓋。
+set -euo pipefail
+SRC="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+DEST="${1:-.}"
+mkdir -p "$DEST"
+for f in AGENTS.md CLAUDE.md; do
+  if [[ -e "$DEST/$f" ]]; then
+    echo "skip $f (exists)"
+  else
+    cp "$SRC/$f" "$DEST/$f"
+    echo "created $f"
+  fi
+done
